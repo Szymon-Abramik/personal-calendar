@@ -1,0 +1,9 @@
+{
+  "id": "personal-calendar",
+  "name": "Personal Calendar",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Personal calendar view for daily and weekly notes.",
+  "author": "Szymon Abramik",
+  "isDesktopOnly": false
+}

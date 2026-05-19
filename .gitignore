@@ -1,0 +1,14 @@
+.vscode/
+.idea/
+*.iml
+node_modules/
+.build/
+.test-dist/
+build/
+dist/
+coverage/
+release/
+output/
+data.json
+*.map
+.DS_Store

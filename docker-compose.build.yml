@@ -1,0 +1,25 @@
+services:
+  plugin-builder:
+    build:
+      context: ../../..
+      dockerfile: .obsidian/plugins/personal-calendar/Dockerfile
+    working_dir: /workspace/.obsidian/plugins/personal-calendar
+    volumes:
+      - ../../..:/workspace
+    command: >
+      sh -lc "set -e;
+      PLUGIN_DIR=/workspace/.obsidian/plugins/personal-calendar;
+      WORK_DIR=/tmp/personal-calendar-build;
+      OUT_DIR=$PLUGIN_DIR/output;
+      rm -rf \"$WORK_DIR\" \"$OUT_DIR\";
+      mkdir -p \"$WORK_DIR\" \"$OUT_DIR\";
+      cp -R \"$PLUGIN_DIR\"/. \"$WORK_DIR\"/;
+      rm -rf \"$WORK_DIR/node_modules\" \"$WORK_DIR/output\" \"$WORK_DIR/release\" \"$WORK_DIR/.git\";
+      cd \"$WORK_DIR\";
+      pnpm install --ignore-scripts;
+      if [ -f node_modules/esbuild/install.js ]; then node node_modules/esbuild/install.js; fi;
+      pnpm run build;
+      cp manifest.json \"$OUT_DIR/\";
+      cp main.js \"$OUT_DIR/\";
+      cp styles.css \"$OUT_DIR/\";
+      cp versions.json \"$OUT_DIR/\""
